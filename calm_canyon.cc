@@ -1,0 +1,67 @@
+#include "calm_canyon.hh"
+
+void trap_rain_water_two_pointers() {
+    std::vector<int> height = {0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1};
+    int left = 0, right = static_cast<int>(height.size()) - 1;
+    int left_max = 0, right_max = 0, water = 0;
+    while (left < right) {
+        if (height[left] < height[right]) {
+            if (height[left] >= left_max) left_max = height[left]; else water += left_max - height[left];
+            left++;
+        } else {
+            if (height[right] >= right_max) right_max = height[right]; else water += right_max - height[right];
+            right--;
+        }
+    }
+    int result = water;
+    (void)result;
+}
+
+void simplify_path_segments_stack() {
+    std::string path = "/home//foo/./bar/../baz/";
+    std::vector<std::string> dirs;
+    std::size_t i = 1;
+    while (i <= path.size()) {
+        std::size_t j = path.find('/', i);
+        if (j == std::string::npos) j = path.size();
+        std::string seg = path.substr(i, j - i);
+        if (seg == "..") { if (!dirs.empty()) dirs.pop_back(); }
+        else if (!seg.empty() && seg != ".") dirs.push_back(seg);
+        i = j + 1;
+    }
+    std::string simple;
+    for (const auto& d : dirs) simple += "/" + d;
+    if (simple.empty()) simple = "/";
+    (void)simple;
+}
+
+void flip_matrix_horizontally() {
+    std::vector<std::string> image = {"#..#.", ".##..", "..#.#", "####."};
+    for (std::string& row : image) {
+        std::size_t l = 0, r = row.size() - 1;
+        while (l < r) std::swap(row[l++], row[r--]);
+    }
+    int score = 0;
+    for (std::size_t r = 0; r < image.size(); ++r)
+        for (std::size_t c = 0; c < image[r].size(); ++c)
+            if (image[r][c] == '#') score += static_cast<int>((r + 1) * (c + 1));
+    int result = score;
+    (void)result;
+}
+
+void count_chebyshev_ring_points() {
+    int radius = 3;
+    int ring = 0;
+    int disk = 0;
+    for (int x = -radius; x <= radius; ++x) {
+        for (int y = -radius; y <= radius; ++y) {
+            int ax = x < 0 ? -x : x;
+            int ay = y < 0 ? -y : y;
+            int cheb = ax > ay ? ax : ay;
+            if (cheb == radius) ++ring;
+            ++disk;
+        }
+    }
+    int result = ring * 100 + disk;
+    (void)result;
+}

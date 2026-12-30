@@ -8,5 +8,7 @@ void trap_rain_water_two_pointers();
 void simplify_path_segments_stack();
 void flip_matrix_horizontally();
 void count_chebyshev_ring_points();
+void locate_highest_set_bit();
+void hash_jenkins_oaat();
 
 #endif

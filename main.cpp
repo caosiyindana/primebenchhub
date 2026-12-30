@@ -10,6 +10,8 @@ int main() {
     simplify_path_segments_stack();
     flip_matrix_horizontally();
     count_chebyshev_ring_points();
+    locate_highest_set_bit();
+    hash_jenkins_oaat();
     eager_quartz();
     verdant_beacon();
     radiant_grove();

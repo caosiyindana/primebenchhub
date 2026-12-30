@@ -65,3 +65,30 @@ void count_chebyshev_ring_points() {
     int result = ring * 100 + disk;
     (void)result;
 }
+
+void locate_highest_set_bit() {
+    unsigned int value = 0x002A5C10u;
+    int position = -1;
+    unsigned int scan = value;
+    while (scan != 0u) {
+        scan >>= 1;
+        ++position;
+    }
+    int result = position;
+    (void)result;
+}
+
+void hash_jenkins_oaat() {
+    std::string key = "jenkins";
+    unsigned int hash = 0u;
+    for (char ch : key) {
+        hash += static_cast<unsigned char>(ch);
+        hash += hash << 10;
+        hash ^= hash >> 6;
+    }
+    hash += hash << 3;
+    hash ^= hash >> 11;
+    hash += hash << 15;
+    unsigned int result = hash;
+    (void)result;
+}

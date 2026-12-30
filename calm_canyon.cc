@@ -17,38 +17,6 @@ void trap_rain_water_two_pointers() {
     (void)result;
 }
 
-void simplify_path_segments_stack() {
-    std::string path = "/home//foo/./bar/../baz/";
-    std::vector<std::string> dirs;
-    std::size_t i = 1;
-    while (i <= path.size()) {
-        std::size_t j = path.find('/', i);
-        if (j == std::string::npos) j = path.size();
-        std::string seg = path.substr(i, j - i);
-        if (seg == "..") { if (!dirs.empty()) dirs.pop_back(); }
-        else if (!seg.empty() && seg != ".") dirs.push_back(seg);
-        i = j + 1;
-    }
-    std::string simple;
-    for (const auto& d : dirs) simple += "/" + d;
-    if (simple.empty()) simple = "/";
-    (void)simple;
-}
-
-void flip_matrix_horizontally() {
-    std::vector<std::string> image = {"#..#.", ".##..", "..#.#", "####."};
-    for (std::string& row : image) {
-        std::size_t l = 0, r = row.size() - 1;
-        while (l < r) std::swap(row[l++], row[r--]);
-    }
-    int score = 0;
-    for (std::size_t r = 0; r < image.size(); ++r)
-        for (std::size_t c = 0; c < image[r].size(); ++c)
-            if (image[r][c] == '#') score += static_cast<int>((r + 1) * (c + 1));
-    int result = score;
-    (void)result;
-}
-
 void count_chebyshev_ring_points() {
     int radius = 3;
     int ring = 0;

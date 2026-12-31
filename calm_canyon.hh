@@ -12,5 +12,7 @@ void simplify_path_segments_stack();
 void flip_matrix_horizontally();
 void fit_linear_regression_slope();
 void pick_max();
+void iterate_newton_cube_root();
+void simulate_clock_page_replacement();
 
 #endif

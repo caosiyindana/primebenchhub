@@ -14,6 +14,8 @@ int main() {
     flip_matrix_horizontally();
     fit_linear_regression_slope();
     pick_max();
+    iterate_newton_cube_root();
+    simulate_clock_page_replacement();
     eager_quartz();
     verdant_beacon();
     radiant_grove();

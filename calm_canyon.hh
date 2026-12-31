@@ -10,5 +10,7 @@ void locate_highest_set_bit();
 void hash_jenkins_oaat();
 void simplify_path_segments_stack();
 void flip_matrix_horizontally();
+void fit_linear_regression_slope();
+void pick_max();
 
 #endif

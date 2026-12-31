@@ -12,6 +12,8 @@ int main() {
     hash_jenkins_oaat();
     simplify_path_segments_stack();
     flip_matrix_horizontally();
+    fit_linear_regression_slope();
+    pick_max();
     eager_quartz();
     verdant_beacon();
     radiant_grove();

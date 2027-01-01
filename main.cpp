@@ -16,6 +16,8 @@ int main() {
     pick_max();
     iterate_newton_cube_root();
     simulate_clock_page_replacement();
+    count_vowel_substrings_of_length();
+    valid_palindrome_one_removal();
     eager_quartz();
     verdant_beacon();
     radiant_grove();

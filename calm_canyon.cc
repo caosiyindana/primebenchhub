@@ -146,3 +146,35 @@ void simulate_clock_page_replacement() {
     int result = faults;
     (void)result;
 }
+
+void count_vowel_substrings_of_length() {
+    std::string word = "aeiouuaeiou";
+    const std::string vowels = "aeiou";
+    int qualifying = 0;
+    for (std::size_t start = 0; start < word.size(); ++start) {
+        bool seen[5] = {false, false, false, false, false};
+        for (std::size_t end = start; end < word.size(); ++end) {
+            std::size_t v = vowels.find(word[end]);
+            if (v == std::string::npos) break;
+            seen[v] = true;
+            if (seen[0] && seen[1] && seen[2] && seen[3] && seen[4]) ++qualifying;
+        }
+    }
+    (void)qualifying;
+}
+
+void valid_palindrome_one_removal() {
+    std::string s = "abca";
+    auto is_pal = [&](std::size_t l, std::size_t r) {
+        while (l < r) { if (s[l] != s[r]) return false; ++l; --r; }
+        return true;
+    };
+    bool ok = true;
+    std::size_t l = 0, r = s.size() - 1;
+    while (l < r) {
+        if (s[l] != s[r]) { ok = is_pal(l + 1, r) || is_pal(l, r - 1); break; }
+        ++l;
+        --r;
+    }
+    (void)ok;
+}

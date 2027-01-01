@@ -14,5 +14,7 @@ void fit_linear_regression_slope();
 void pick_max();
 void iterate_newton_cube_root();
 void simulate_clock_page_replacement();
+void count_vowel_substrings_of_length();
+void valid_palindrome_one_removal();
 
 #endif

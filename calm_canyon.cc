@@ -79,20 +79,6 @@ void simplify_path_segments_stack() {
     (void)simple;
 }
 
-void flip_matrix_horizontally() {
-    std::vector<std::string> image = {"#..#.", ".##..", "..#.#", "####."};
-    for (std::string& row : image) {
-        std::size_t l = 0, r = row.size() - 1;
-        while (l < r) std::swap(row[l++], row[r--]);
-    }
-    int score = 0;
-    for (std::size_t r = 0; r < image.size(); ++r)
-        for (std::size_t c = 0; c < image[r].size(); ++c)
-            if (image[r][c] == '#') score += static_cast<int>((r + 1) * (c + 1));
-    int result = score;
-    (void)result;
-}
-
 void fit_linear_regression_slope() {
     std::vector<double> x = {0.0, 1.0, 2.0, 3.0, 4.0, 5.0};
     std::vector<double> y = {1.2, 2.8, 4.5, 6.1, 8.3, 9.7};
@@ -126,25 +112,6 @@ void iterate_newton_cube_root() {
     }
     (void)x;
     (void)iterations;
-}
-
-void simulate_clock_page_replacement() {
-    const int frames_count = 3;
-    std::vector<int> frames(frames_count, -1);
-    std::vector<bool> referenced(frames_count, false);
-    int hand = 0, faults = 0;
-    for (int page : {1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5}) {
-        int slot = -1;
-        for (int i = 0; i < frames_count; ++i) if (frames[i] == page) slot = i;
-        if (slot >= 0) { referenced[slot] = true; continue; }
-        faults++;
-        while (frames[hand] != -1 && referenced[hand]) { referenced[hand] = false; hand = (hand + 1) % frames_count; }
-        frames[hand] = page;
-        referenced[hand] = true;
-        hand = (hand + 1) % frames_count;
-    }
-    int result = faults;
-    (void)result;
 }
 
 void count_vowel_substrings_of_length() {

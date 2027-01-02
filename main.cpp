@@ -11,11 +11,9 @@ int main() {
     locate_highest_set_bit();
     hash_jenkins_oaat();
     simplify_path_segments_stack();
-    flip_matrix_horizontally();
     fit_linear_regression_slope();
     pick_max();
     iterate_newton_cube_root();
-    simulate_clock_page_replacement();
     count_vowel_substrings_of_length();
     valid_palindrome_one_removal();
     eager_quartz();
